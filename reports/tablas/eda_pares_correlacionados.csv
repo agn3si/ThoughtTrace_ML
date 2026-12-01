@@ -1,0 +1,7 @@
+feature_a,feature_b,spearman
+user_pide_brevedad,brevedad_x_largo,0.9998316728090915
+user_informal,desajuste_registro,0.8540554249431466
+is_first_turn,log_turn,-0.7928809843004649
+u_k_prev_log,u_sin_historial,-0.7243781683320051
+resp_log_palabras,latencia_log,0.7234660016110189
+resp_log_palabras,rel_log_ratio_resp_user,0.7132275323713636

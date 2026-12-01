@@ -1,0 +1,16 @@
+fold_externo,version,con_texto,dif_f1_con_menos_sin,ic_inf,ic_sup,final_sin_texto,final_con_texto
+0,binaria,False,0.0014232322774389017,-0.009309043777851711,0.010645811451168129,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+0,cinco_clases,False,-0.015698609205733127,-0.029622382678175914,-0.00043380722057603273,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+0,etapa2_tipo_queja,False,-0.014002946740308553,-0.0439929142040964,0.016499938335732166,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+1,binaria,False,-0.00687244986135771,-0.017399729086001185,0.005417125294077338,LogisticRegression,LinearDiscriminantAnalysis
+1,cinco_clases,False,-0.007424297797936241,-0.03192256563732134,0.011598490219107319,LinearSVC,LinearDiscriminantAnalysis
+1,etapa2_tipo_queja,False,-0.012821253328117621,-0.046288958588992464,0.013614953589339764,LinearSVC,LinearDiscriminantAnalysis
+2,binaria,False,-0.00778328759312219,-0.01837793420725213,0.0013952152056360822,LogisticRegression,LinearDiscriminantAnalysis
+2,cinco_clases,False,-0.01568996429424102,-0.03369949015194183,0.007728129721510681,LinearSVC,LinearDiscriminantAnalysis
+2,etapa2_tipo_queja,False,-0.0222688712457918,-0.04642588077499996,0.0013519809869903256,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+3,binaria,True,0.01205075934754618,0.0008690785386447603,0.0236216930690929,LogisticRegression,LogisticRegression
+3,cinco_clases,False,0.0015241473477724532,-0.01587471764210946,0.02056175775512755,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+3,etapa2_tipo_queja,False,-0.011744501568107524,-0.04420632356386592,0.02150385974731124,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+4,binaria,False,0.0010334789702561853,-0.011483093777857287,0.015008084431546147,LinearSVC,LogisticRegression
+4,cinco_clases,False,0.002696131299892268,-0.012706164151249148,0.01827209329250272,LinearDiscriminantAnalysis,LinearDiscriminantAnalysis
+4,etapa2_tipo_queja,False,-0.0146601671204164,-0.0450571075762272,0.01462813201925085,LinearSVC,LinearDiscriminantAnalysis

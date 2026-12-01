@@ -1,0 +1,36 @@
+# Configuración de la 2.ª iteración (P2. Reacciones)
+
+# Versiones del problema: nombre → (filas, objetivo, clases)
+versiones:
+  binaria: {filas: todas, objetivo: y_bin, clases: [satisfecho, insatisfecho]}
+  cinco_clases: {filas: todas, objetivo: y5,
+                 clases: [explicit_affirmation, content_relevance, presentation_style, scope_fit, partial_satisfaction]}
+  etapa2_tipo_queja: {filas: insatisfechas, objetivo: y5,
+                      clases: [content_relevance, presentation_style, scope_fit, partial_satisfaction]}
+
+# Suavizado de las tasas del historial y nº de temas
+alpha_historial: 3.0
+k_tema: 10
+
+# Selección de features
+seleccion:
+  umbral_redundancia: 0.85      # |Spearman| entre pares (filtro no supervisado)
+  n_boot_estabilidad: 50        # remuestreos bootstrap por usuario
+  C_l1: 0.05                    # regularización de la LogReg L1
+  frecuencia_minima: 0.6        # fracción de remuestreos en que la feature debe aparecer
+  min_features: 30
+  max_features: 40
+
+# CV anidada sobre todos los usuarios
+anidada:
+  folds_externos: 5           # agrupados por usuario, estratificados por y5
+  folds_internos: 3           # para hiperparámetros, OOF y reglas de decisión
+  n_boot_comparacion: 30      # remuestreos de la selección "sin interacciones" (comparación)
+  bootstrap_eleccion: 300     # remuestreos para la regla de simplicidad al elegir el modelo final
+
+# Presupuesto de tiempo del modelado (segundos; no incluye la selección de features)
+presupuesto_s: 3600
+
+# Análisis complementarios (procedimiento fijo de cada fold externo)
+complementos:
+  n_permutaciones: 100        # prueba de permutación de etiquetas (binaria y directa)

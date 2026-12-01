@@ -1,0 +1,52 @@
+feature,grupo,tipo,descripcion,hipotesis
+u_tasa_neg_suav,H,esp,"Tasa de quejas previas del usuario (todas sus conversaciones), suavizada hacia la tasa global del fold de entrenamiento: (neg + α·p0)/(k + α)",insatisfacción en general
+u_k_prev_log,H,num,log(1 + nº de reacciones previas del usuario),confiabilidad del historial
+u_sin_historial,H,bin,1 si el usuario aún no tiene reacciones previas registradas,primer contacto
+u_prop_content_relevance_suav,H,esp,Proporción previa (suavizada) de quejas de contenido del usuario,contenido
+u_prop_presentation_style_suav,H,esp,Proporción previa (suavizada) de quejas de estilo del usuario,estilo
+u_prop_scope_fit_suav,H,esp,Proporción previa (suavizada) de quejas de alcance del usuario,alcance
+u_prop_partial_satisfaction_suav,H,esp,Proporción previa (suavizada) de satisfacción parcial del usuario,parcial
+conv_prev_reaction,H,cat,Reacción al turno anterior de esta conversación (primer_turno / sin_anotacion / etiqueta),racha de la conversación
+conv_racha_neg,H,num,Nº de quejas consecutivas justo antes de esta respuesta en la conversación,conversación que se descompone
+conv_tasa_neg_suav,H,esp,"Tasa de quejas previas dentro de esta conversación, suavizada",insatisfacción en la conversación
+user_log_palabras,P,num,log(1 + palabras del mensaje del usuario),peticiones largas = más exigentes
+user_es_saludo,P,bin,"El mensaje es solo un saludo (hi/hello/hey…, ≤ 6 palabras)",aprobación (respuesta trivial)
+user_corrige,P,bin,"El mensaje corrige o reclama al asistente (no, I meant, again, still, instead, too long…)",insatisfacción (conversación que va mal)
+user_agradece,P,bin,"El mensaje agradece o elogia (thanks, great, perfect…)",aprobación
+user_pide_brevedad,P,bin,"Pide brevedad (short, brief, concise, in N words…)",alcance
+user_pide_formato,P,bin,"Pide un formato (table, list, bullets, step by step…)",estilo
+user_n_restricciones,P,num,"Nº de restricciones explícitas: cifras, monedas, under/only/without/must/budget…",contenido / alcance
+user_tiene_pregunta,P,bin,El mensaje contiene '?',contenido
+user_informal,P,num,"Índice de informalidad 0–1 (minúscula inicial, sin puntuación final, jerga, todo en minúsculas)",estilo (desajuste de registro)
+rel_cos_user_resp,C,num,Similitud coseno (MiniLM) entre el mensaje del usuario y la respuesta,contenido (¿contestó lo pedido?)
+rel_cos_prevresp_resp,C,num,Similitud coseno entre la respuesta anterior y la actual (NaN en el turno 1),contenido (se repite)
+rel_cobertura_restricciones,C,num,Fracción de cifras y nombres propios del mensaje que reaparecen en la respuesta (NaN si no hay),contenido (ignora restricciones)
+resp_rechazo,C,bin,"La respuesta se niega o se disculpa (I can't, as an AI, I'm unable…)",contenido
+resp_desactualizada,C,bin,"La respuesta admite no tener información actual (knowledge cutoff, no real-time…)",contenido
+resp_especificidad,C,num,Cifras + nombres propios por cada 100 palabras de la respuesta,contenido (genérica vs. concreta)
+resp_generica,C,num,"Frases de relleno por cada 100 palabras (it depends, generally, consider…)",contenido (vaga)
+resp_pide_aclaracion,C,bin,Respuesta corta (< 150 palabras) que hace preguntas al usuario,contenido / alcance
+resp_dens_markdown,E,num,Encabezados + viñetas + listas numeradas + negritas por cada 100 palabras,estilo
+resp_dens_tablas,E,num,Filas de tabla markdown por cada 100 palabras,estilo
+resp_dens_emojis,E,num,Emojis por cada 100 palabras,estilo
+resp_otro_alfabeto,E,num,Exceso de letras no latinas en la respuesta respecto al mensaje (respuesta en otro idioma),estilo / contenido
+resp_exclam_100p,E,num,Signos '!' por cada 100 palabras,estilo (tono)
+resp_adulacion_inicio,E,bin,"Empieza con adulación o fórmula (Great question!, Absolutely!, I'd be happy…)",estilo
+resp_cierra_con_oferta,E,bin,"Termina ofreciendo más ayuda (Would you like…?, Let me know…)",estilo
+resp_long_oracion_log,E,num,log(1 + palabras promedio por oración),estilo (legibilidad)
+desajuste_registro,E,num,user_informal × log(1 + densidad de markdown): usuario informal recibe respuesta muy formateada,estilo
+resp_log_palabras,A,num,log(1 + palabras de la respuesta),alcance
+rel_log_ratio_resp_user,A,num,log(1+palabras respuesta) − log(1+palabras mensaje),alcance (desproporción)
+rel_log_ratio_resp_prev,A,num,log(1+palabras respuesta) − log(1+palabras respuesta anterior) (NaN en el turno 1),alcance (cambio de longitud)
+brevedad_x_largo,A,num,user_pide_brevedad × resp_log_palabras: pidió algo breve y la respuesta es larga,alcance
+resp_n_items_log,A,num,log(1 + viñetas + elementos numerados),alcance (demasiadas opciones)
+resp_largo_vs_modelo,A,esp,z-score de resp_log_palabras respecto a la media/desv. de ese LLM (fold de entrenamiento),alcance (inusualmente larga para el modelo)
+is_first_turn,X,bin,1 si es el primer turno de la conversación,más quejas al inicio
+log_turn,X,num,log(número de turno),posición en la conversación
+latencia_log,X,num,log(1 + segundos que tardó el asistente en responder),respuestas rápidas = más simples
+tasa_insat_modelo_te,X,esp,Tasa de insatisfacción del LLM (codificación por objetivo con cross-fitting agrupado por usuario),calidad del modelo de LLM
+tema_tarea,X,esp,Tema de la tarea: cluster KMeans (k=10) del embedding del primer mensaje (ajustado en el fold),tipo de tarea
+ix_alcance_x_largo,I,esp,z(u_prop_scope_fit_suav) × z(resp_log_palabras): quien suele quejarse del alcance recibe una respuesta más larga de lo normal (z-scores con media y DE del fold de entrenamiento),alcance
+ix_estilo_x_markdown,I,esp,z(u_prop_presentation_style_suav) × z(log(1 + densidad de markdown)): quien suele quejarse del estilo recibe más formato de lo normal,estilo
+ix_contenido_x_restricciones,I,esp,z(u_prop_content_relevance_suav) × z(user_n_restricciones): quien suele quejarse del contenido hace una petición con más restricciones de lo normal,contenido
+texto_svd,T,esp,"TF-IDF (texto crudo, n-gramas 1–3, min_df = 5) → SVD truncada de la respuesta actual (100 componentes), el mensaje actual del usuario (40) y el primer mensaje de la conversación (20); vectorizador y SVD ajustados en el fold",palabras y temas del texto
