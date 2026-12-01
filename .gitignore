@@ -1,1 +1,11 @@
-/data
+# Datos: el JSONL se baja solo de Hugging Face; los embeddings se recalculan
+/data/raw/
+/data/cache/
+
+# Entorno y basura de Python/Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
